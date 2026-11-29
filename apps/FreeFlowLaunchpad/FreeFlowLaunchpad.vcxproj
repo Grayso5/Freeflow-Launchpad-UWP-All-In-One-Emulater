@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6E0C9A2F-6C4B-4E88-9E4A-5B9C1F0D7A31}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <Platform Condition="'$(Platform)'==''">x64</Platform>
+    <RootNamespace>FreeFlowLaunchpad</RootNamespace>
+    <ProjectName>FreeFlowLaunchpad</ProjectName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>14.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>true</AppContainerApplication>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\..\build\host\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\..\build\host\obj\$(Configuration)\</IntDir>
+    <TargetName>FreeFlowLaunchpad</TargetName>
+    <GenerateWinMD>false</GenerateWinMD>
+    <WinRTComponent>false</WinRTComponent>
+    <!-- The app is built as an AppContainer executable; the .msix is assembled in Phase 6. -->
+    <AppxPackage>false</AppxPackage>
+    <AppxManifest>Package.appxmanifest</AppxManifest>
+    <AppxBundle>Never</AppxBundle>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
+    <AppxGeneratePrisForPortableLibrariesEnabled>false</AppxGeneratePrisForPortableLibrariesEnabled>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)core;$(ProjectDir)third_party\imgui;$(ProjectDir)third_party\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINAPI_FAMILY=WINAPI_FAMILY_APP;_WIN32_WINNT=0x0A00;NOMINMAX;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <!-- Cemu runs its frontend tick on the UI thread and its own exe reserves 128 MB there. -->
+      <StackReserveSize>134217728</StackReserveSize>
+      <AdditionalDependencies>windowsapp.lib;windowscodecs.lib;d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/APPCONTAINER /WINMD:NO %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="src\Common.cpp" />
+    <ClCompile Include="src\Console.cpp" />
+    <ClCompile Include="src\Input.cpp" />
+    <ClCompile Include="src\Library.cpp" />
+    <ClCompile Include="src\Log.cpp" />
+    <ClCompile Include="src\Renderer.cpp" />
+    <ClCompile Include="src\Scanner.cpp" />
+    <ClCompile Include="src\Settings.cpp" />
+    <ClCompile Include="src\Ui.cpp" />
+    <ClCompile Include="src\App.cpp" />
+    <ClCompile Include="src\CoreApi.cpp" />
+    <ClCompile Include="src\CoreRegistry.cpp" />
+    <ClCompile Include="src\GameMenu.cpp" />
+    <ClCompile Include="src\Covers.cpp" />
+    <ClCompile Include="third_party\imgui\imgui.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_dx11.cpp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="src\Common.h" />
+    <ClInclude Include="src\CoreApi.h" />
+    <ClInclude Include="src\CoreRegistry.h" />
+    <ClInclude Include="core\ff_core.h" />
+    <ClInclude Include="src\GameMenu.h" />
+    <ClInclude Include="src\Covers.h" />
+    <ClInclude Include="core\ff_glyphs.h" />
+    <ClInclude Include="core\ff_menu_imgui.h" />
+    <ClInclude Include="src\Console.h" />
+    <ClInclude Include="src\Input.h" />
+    <ClInclude Include="src\Library.h" />
+    <ClInclude Include="src\Log.h" />
+    <ClInclude Include="src\Renderer.h" />
+    <ClInclude Include="src\Scanner.h" />
+    <ClInclude Include="src\Settings.h" />
+    <ClInclude Include="src\Ui.h" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Image Include="Assets\StoreLogo.png" />
+    <Image Include="Assets\Square44x44Logo.png" />
+    <Image Include="Assets\Square150x150Logo.png" />
+    <Image Include="Assets\Wide310x150Logo.png" />
+    <Image Include="Assets\SplashScreen.png" />
+    <None Include="Assets\fonts\Lato-Medium.ttf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="Assets\fonts\OFL.txt">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <!-- Core DLLs and the data files they expect next to the executable. -->
+    <None Include="cores\**\*.dll">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="Sys\**\*">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

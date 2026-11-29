@@ -1,0 +1,17 @@
+// Copyright 2026 FreeFlow Launchpad
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Metadata only. The package manifest must name Application/@EntryPoint, and MSBuild only accepts
+// one when the package carries a .winmd declaring that class, so this IDL produces
+// FreeFlowLaunchpad.winmd with midlrt. Native UWP apps are launched through wWinMain in App.cpp;
+// this class is never activated and holds no state, it exists so the manifest validates.
+
+import "Windows.Foundation.idl";
+
+namespace FreeFlowLaunchpad
+{
+    runtimeclass App
+    {
+        String Name { get; };
+    }
+}

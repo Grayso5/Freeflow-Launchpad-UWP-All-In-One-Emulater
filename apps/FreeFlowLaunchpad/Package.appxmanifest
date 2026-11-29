@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+  <Identity
+    Name="FreeFlow.Launchpad"
+    Publisher="CN=FreeFlow"
+    Version="0.6.0.0" />
+  <Properties>
+    <DisplayName>FreeFlow Launchpad</DisplayName>
+    <PublisherDisplayName>FreeFlow</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily
+      Name="Windows.Universal"
+      MinVersion="10.0.19041.0"
+      MaxVersionTested="10.0.26100.0" />
+    <TargetDeviceFamily
+      Name="Windows.Xbox"
+      MinVersion="10.0.19041.0"
+      MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Applications>
+    <Application
+      Id="FreeFlowLaunchpad"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="FreeFlowLaunchpad.App">
+      <uap:VisualElements
+        DisplayName="FreeFlow Launchpad"
+        Description="Runs GameCube, Wii, Wii U and 3DS games inside one app"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        BackgroundColor="#0B0E14">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="FreeFlow" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0B0E14" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="freeflow.roms">
+            <uap:DisplayName>Game image</uap:DisplayName>
+            <uap:Logo>Assets\Square44x44Logo.png</uap:Logo>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.3ds</uap:FileType>
+              <uap:FileType>.3dsx</uap:FileType>
+              <uap:FileType>.cia</uap:FileType>
+              <uap:FileType>.cci</uap:FileType>
+              <uap:FileType>.cxi</uap:FileType>
+              <uap:FileType>.iso</uap:FileType>
+              <uap:FileType>.gcm</uap:FileType>
+              <uap:FileType>.rvz</uap:FileType>
+              <uap:FileType>.wia</uap:FileType>
+              <uap:FileType>.wbfs</uap:FileType>
+              <uap:FileType>.wud</uap:FileType>
+              <uap:FileType>.wux</uap:FileType>
+              <uap:FileType>.wua</uap:FileType>
+              <uap:FileType>.rpx</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <Capability Name="internetClientServer" />
+    <Capability Name="privateNetworkClientServer" />
+    <uap:Capability Name="removableStorage" />
+    <rescap:Capability Name="broadFileSystemAccess" />
+    <rescap:Capability Name="expandedResources" />
+    <rescap:Capability Name="codeGeneration" />
+  </Capabilities>
+</Package>
