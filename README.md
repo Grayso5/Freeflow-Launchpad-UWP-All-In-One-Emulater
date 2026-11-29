@@ -55,3 +55,14 @@ The emulators themselves (Dolphin, Cemu, Azahar, Project64, mGBA, Mesen 2, melon
 The project is licensed under the GNU GPL v3 (see [LICENSE](LICENSE)). Components keep their own licences;
 see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The Snes9x SNES core is a separately licensed, personal-use-only component (see that file). Nintendo and other trademarks belong to their owners.
 This project does not distribute copyrighted games or system files.
+
+## Download and install
+
+**[Download FreeFlow-Launchpad-Xbox-0.6.0.0.zip](https://github.com/Grayso5/Freeflow-Launchpad-UWP-All-In-One-Emulater/releases/download/v0.6.0/FreeFlow-Launchpad-Xbox-0.6.0.0.zip)** (59 MB, pre-release) · [all releases](https://github.com/Grayso5/Freeflow-Launchpad-UWP-All-In-One-Emulater/releases)
+
+1. Put your Xbox Series X|S in **Developer Mode** and open **Device Portal** in a browser on your PC (`https://<console-ip>:11443`).
+2. Unzip the download. In Device Portal go to **Apps > Add**, choose `FreeFlowLaunchpad.msix`, and add `Microsoft.VCLibs.x64.14.00.appx` as the dependency.
+3. If Device Portal says the certificate is untrusted, trust `FreeFlowLaunchpad.cer` first, then install again.
+4. Put your own games under the app's `LocalState\ROMs\<console>` folders (`NES`, `SNES`, `GB`, `GBC`, `GBA`, `NDS`, `N64`, `3DS`, `GameCube`, `Wii`, `WiiU`). Games must be unzipped. No games, BIOS files or keys are included.
+
+The full steps are in `INSTALL.txt` inside the zip. This is an early build: Xbox testing is ongoing.
